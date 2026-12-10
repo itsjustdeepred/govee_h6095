@@ -1,0 +1,33 @@
+send_raw:
+  fields:
+    packets:
+      required: true
+      example: '["33 31 01 07"]'
+      selector:
+        object:
+set_timer:
+  fields:
+    slot:
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 4
+    enabled:
+      default: true
+      selector:
+        boolean:
+    action:
+      default: "on"
+      selector:
+        select:
+          options: ["on", "off"]
+    time:
+      required: true
+      selector:
+        time:
+    days:
+      selector:
+        select:
+          multiple: true
+          options: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]

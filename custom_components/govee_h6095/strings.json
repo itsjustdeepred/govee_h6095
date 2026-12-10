@@ -1,0 +1,198 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Govee H6095",
+        "description": "Leave the address empty to find the projector on the LAN. \"LAN Control\" must be enabled in the Govee Home app.",
+        "data": {
+          "host": "IP address (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Projector not found on the LAN",
+      "port_in_use": "UDP port 4002 is in use by another integration"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "single_instance_allowed": "Already configured"
+    }
+  },
+  "entity": {
+    "light": {
+      "zone": {
+        "name": "Zone {n}"
+      }
+    },
+    "switch": {
+      "nebula": {
+        "name": "Nebula"
+      },
+      "stars": {
+        "name": "Stars"
+      },
+      "firefly": {
+        "name": "Stars firefly"
+      },
+      "twinkle": {
+        "name": "Stars twinkle"
+      },
+      "playing": {
+        "name": "White noise"
+      },
+      "bt_pairing": {
+        "name": "Bluetooth speaker pairing"
+      },
+      "pair_voice": {
+        "name": "Pairing sound"
+      },
+      "dnd": {
+        "name": "Silent power-on"
+      },
+      "dreamview_laser": {
+        "name": "DreamView laser"
+      },
+      "timer": {
+        "name": "Timer {n}"
+      },
+      "sleep": {
+        "name": "Sleep fade"
+      },
+      "wake": {
+        "name": "Wake-up fade"
+      },
+      "fade_sound": {
+        "name": "Fades with white noise"
+      },
+      "fade_color": {
+        "name": "Wake-up with custom colour"
+      }
+    },
+    "number": {
+      "nebula_speed": {
+        "name": "Nebula speed"
+      },
+      "star_brightness": {
+        "name": "Star brightness"
+      },
+      "firefly_speed": {
+        "name": "Firefly speed"
+      },
+      "twinkle_speed": {
+        "name": "Twinkle speed"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "auto_off": {
+        "name": "Auto off"
+      },
+      "sleep_minutes": {
+        "name": "Sleep fade duration"
+      },
+      "wake_fade": {
+        "name": "Wake-up fade duration"
+      },
+      "wake_brightness": {
+        "name": "Wake-up brightness"
+      }
+    },
+    "select": {
+      "track": {
+        "name": "White noise track",
+        "state": {
+          "deep_sea": "Deep sea",
+          "night_sky": "Night sky",
+          "lullaby": "Lullaby",
+          "valley_birds": "Valley birds",
+          "insects_birds": "Insects & birds",
+          "drizzle": "Drizzle",
+          "stream": "Stream",
+          "waves": "Waves",
+          "bonfire": "Bonfire",
+          "raindrops": "Raindrops",
+          "birdsong": "Birdsong",
+          "breeze_over_water": "Breeze over water",
+          "wind": "Wind",
+          "quiet": "Quiet",
+          "cheerful_tune": "Cheerful tune",
+          "silent_night": "Silent night",
+          "clock_ticking": "Clock ticking",
+          "train": "Train"
+        }
+      },
+      "timer_action": {
+        "name": "Timer {n} action",
+        "state": {
+          "on": "Turn on",
+          "off": "Turn off"
+        }
+      },
+      "timer_repeat": {
+        "name": "Timer {n} repeat",
+        "state": {
+          "daily": "Every day",
+          "once": "Once",
+          "weekdays": "Monday to Friday",
+          "weekend": "Weekend",
+          "custom": "Custom days"
+        }
+      },
+      "wake_repeat": {
+        "name": "Wake-up repeat",
+        "state": {
+          "daily": "Every day",
+          "once": "Once",
+          "weekdays": "Monday to Friday",
+          "weekend": "Weekend"
+        }
+      }
+    },
+    "time": {
+      "timer_time": {
+        "name": "Timer {n} time"
+      },
+      "wake_time": {
+        "name": "Wake-up time"
+      }
+    }
+  },
+  "services": {
+    "send_raw": {
+      "name": "Send raw packets",
+      "description": "Send raw protocol packets (hex, checksum added automatically).",
+      "fields": {
+        "packets": {
+          "name": "Packets",
+          "description": "List of hex strings."
+        }
+      }
+    },
+    "set_timer": {
+      "name": "Set device timer",
+      "description": "Program one of the 4 on-device timers.",
+      "fields": {
+        "slot": {
+          "name": "Slot",
+          "description": "1-4"
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the timer is active."
+        },
+        "action": {
+          "name": "Action",
+          "description": "Turn the projector on or off."
+        },
+        "time": {
+          "name": "Time",
+          "description": "Time of day."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Leave empty for every day."
+        }
+      }
+    }
+  }
+}

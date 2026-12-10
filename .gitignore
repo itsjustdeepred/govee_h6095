@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# personal test harness (phone over adb, home addresses)
+tools/*
+!tools/make_brand.py
+dashboard/dashboard.json
+scenes_H6095.json

@@ -1,0 +1,198 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Govee H6095",
+        "description": "Lascia vuoto l'indirizzo per cercare il proiettore in rete. Nell'app Govee Home deve essere attivo \"Controllo LAN\".",
+        "data": {
+          "host": "Indirizzo IP (facoltativo)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Proiettore non trovato in rete",
+      "port_in_use": "La porta UDP 4002 è usata da un'altra integrazione"
+    },
+    "abort": {
+      "already_configured": "Già configurato",
+      "single_instance_allowed": "Già configurato"
+    }
+  },
+  "entity": {
+    "light": {
+      "zone": {
+        "name": "Zona {n}"
+      }
+    },
+    "switch": {
+      "nebula": {
+        "name": "Nebulosa"
+      },
+      "stars": {
+        "name": "Stelle"
+      },
+      "firefly": {
+        "name": "Stelle lucciola"
+      },
+      "twinkle": {
+        "name": "Stelle luccichio"
+      },
+      "playing": {
+        "name": "Rumore bianco"
+      },
+      "bt_pairing": {
+        "name": "Associazione altoparlante Bluetooth"
+      },
+      "pair_voice": {
+        "name": "Suono di associazione"
+      },
+      "dnd": {
+        "name": "Accensione silenziosa"
+      },
+      "dreamview_laser": {
+        "name": "Laser DreamView"
+      },
+      "timer": {
+        "name": "Timer {n}"
+      },
+      "sleep": {
+        "name": "Riposo"
+      },
+      "wake": {
+        "name": "Sveglia"
+      },
+      "fade_sound": {
+        "name": "Dissolvenze con rumore bianco"
+      },
+      "fade_color": {
+        "name": "Sveglia con colore personalizzato"
+      }
+    },
+    "number": {
+      "nebula_speed": {
+        "name": "Velocità nebulosa"
+      },
+      "star_brightness": {
+        "name": "Luminosità stelle"
+      },
+      "firefly_speed": {
+        "name": "Velocità lucciola"
+      },
+      "twinkle_speed": {
+        "name": "Velocità luccichio"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "auto_off": {
+        "name": "Spegnimento automatico"
+      },
+      "sleep_minutes": {
+        "name": "Durata riposo"
+      },
+      "wake_fade": {
+        "name": "Durata sveglia"
+      },
+      "wake_brightness": {
+        "name": "Luminosità finale sveglia"
+      }
+    },
+    "select": {
+      "track": {
+        "name": "Traccia rumore bianco",
+        "state": {
+          "deep_sea": "Mare profondo",
+          "night_sky": "Cielo notturno",
+          "lullaby": "Ninna nanna",
+          "valley_birds": "Uccelli nella valle",
+          "insects_birds": "Insetti e uccelli",
+          "drizzle": "Pioggerella",
+          "stream": "Fiume",
+          "waves": "Onde",
+          "bonfire": "Falò",
+          "raindrops": "Gocce di pioggia",
+          "birdsong": "Canto degli uccelli",
+          "breeze_over_water": "Brezza sull'acqua",
+          "wind": "Vento",
+          "quiet": "Quiete",
+          "cheerful_tune": "Melodia allegra",
+          "silent_night": "Notte silenziosa",
+          "clock_ticking": "Ticchettio d'orologio",
+          "train": "Treno"
+        }
+      },
+      "timer_action": {
+        "name": "Timer {n} azione",
+        "state": {
+          "on": "Accendi",
+          "off": "Spegni"
+        }
+      },
+      "timer_repeat": {
+        "name": "Timer {n} ripetizione",
+        "state": {
+          "daily": "Ogni giorno",
+          "once": "Una volta",
+          "weekdays": "Da lunedì a venerdì",
+          "weekend": "Fine settimana",
+          "custom": "Giorni personalizzati"
+        }
+      },
+      "wake_repeat": {
+        "name": "Sveglia ripetizione",
+        "state": {
+          "daily": "Ogni giorno",
+          "once": "Una volta",
+          "weekdays": "Da lunedì a venerdì",
+          "weekend": "Fine settimana"
+        }
+      }
+    },
+    "time": {
+      "timer_time": {
+        "name": "Timer {n} ora"
+      },
+      "wake_time": {
+        "name": "Sveglia ora"
+      }
+    }
+  },
+  "services": {
+    "send_raw": {
+      "name": "Invia pacchetti grezzi",
+      "description": "Invia pacchetti del protocollo (esadecimale, checksum aggiunto in automatico).",
+      "fields": {
+        "packets": {
+          "name": "Pacchetti",
+          "description": "Elenco di stringhe esadecimali."
+        }
+      }
+    },
+    "set_timer": {
+      "name": "Imposta timer del dispositivo",
+      "description": "Programma uno dei 4 timer interni del proiettore.",
+      "fields": {
+        "slot": {
+          "name": "Slot",
+          "description": "1-4"
+        },
+        "enabled": {
+          "name": "Attivo",
+          "description": "Se il timer è attivo."
+        },
+        "action": {
+          "name": "Azione",
+          "description": "Accende o spegne il proiettore."
+        },
+        "time": {
+          "name": "Ora",
+          "description": "Ora del giorno."
+        },
+        "days": {
+          "name": "Giorni",
+          "description": "Vuoto = ogni giorno."
+        }
+      }
+    }
+  }
+}
