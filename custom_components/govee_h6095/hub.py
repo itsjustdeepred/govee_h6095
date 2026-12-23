@@ -104,7 +104,8 @@ class H6095Hub:
         self._store: Store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
         self._listeners: set[Callable[[], None]] = set()
         self._transport: asyncio.DatagramTransport | None = None
-        self._last_seen = 0.0
+        self._last_seen = float("-inf")
+        self._shown_available = False  # what the entities were last told
         self._hold_until = 0.0  # ignore polled on/brightness right after a command
         self._unsub: Callable[[], None] | None = None
 
@@ -150,7 +151,6 @@ class H6095Hub:
 
     @callback
     def _poll(self, _now=None) -> None:
-        was = self.available
         self._query()
         if not self.available:
             # device may have a new DHCP lease: look for it by id
@@ -158,7 +158,7 @@ class H6095Hub:
                 self._transport.sendto(
                     json.dumps({"msg": {"cmd": "scan", "data": {"account_topic": "reserve"}}}).encode(),
                     (MCAST, PORT_SCAN))
-            if was or self._last_seen == 0.0:
+            if self._shown_available:
                 self._notify()
 
     @callback
@@ -178,9 +178,8 @@ class H6095Hub:
             return
         if cmd != "devStatus" or addr[0] != self.host:
             return
-        was = self.available
         self._last_seen = time.monotonic()
-        changed = not was
+        changed = not self._shown_available
         if time.monotonic() >= self._hold_until:
             on = bool(d.get("onOff"))
             bri = int(d.get("brightness") or self.state["brightness"])
@@ -213,6 +212,7 @@ class H6095Hub:
 
     @callback
     def _notify(self) -> None:
+        self._shown_available = self.available
         for cb in list(self._listeners):
             cb()
 
