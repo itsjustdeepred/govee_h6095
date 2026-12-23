@@ -226,7 +226,8 @@ class H6095Hub:
         """The whole timer slot (the device has no per-field command)."""
         from .const import REPEATS
         t = self.state["timers"][slot]
-        return p.timer(slot, t["enabled"], t["on"], t["hour"], t["minute"], REPEATS.get(t["repeat"]))
+        days = t.get("days") if t["repeat"] == "custom" else REPEATS[t["repeat"]]
+        return p.timer(slot, t["enabled"], t["on"], t["hour"], t["minute"], days)
 
     def sleep_packet(self) -> list[bytes]:
         s = self.state

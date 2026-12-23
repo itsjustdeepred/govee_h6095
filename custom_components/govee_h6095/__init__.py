@@ -54,12 +54,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: H6095ConfigEntry) -> boo
         days = [DAYS.index(x) for x in d["days"]] if "days" in d else None
         packets = p.timer(
             d["slot"] - 1, d["enabled"], d["action"] == "on", d["time"].hour, d["time"].minute, days)
-        rep = "daily" if days is None else next(
-            (k for k, v in REPEATS.items() if v is not None and sorted(v) == sorted(days)), "custom")
+        rep = "daily" if days is None or len(set(days)) == 7 else next(
+            (k for k, v in REPEATS.items() if v is not None and v == sorted(set(days))), "custom")
         for hub_ in _hubs(hass):
             hub_.state["timers"][d["slot"] - 1] = {
                 "enabled": d["enabled"], "on": d["action"] == "on", "hour": d["time"].hour,
-                "minute": d["time"].minute, "repeat": rep}
+                "minute": d["time"].minute, "repeat": rep, "days": days}
             await hub_.async_send(packets)
 
     if not hass.services.has_service(DOMAIN, "send_raw"):
