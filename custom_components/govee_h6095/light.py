@@ -76,6 +76,7 @@ class MainLight(H6095Entity, LightEntity):
 
     async def async_turn_off(self, **kw: Any) -> None:
         self.hub.state["on"] = False
+        self.hub.state["sleep"] = False
         await self.hub.async_send(p.power(False))
 
 
