@@ -65,11 +65,14 @@ async def async_discover(hass: HomeAssistant, host: str | None, timeout: float =
     def rx(data: bytes, addr: tuple) -> None:
         try:
             msg = json.loads(data)["msg"]
-        except (ValueError, KeyError):
+            cmd, d = msg["cmd"], msg["data"]
+        except (ValueError, KeyError, TypeError):
             return
-        if msg.get("cmd") == "scan" and msg["data"].get("sku") == SKU:
-            found.append(msg["data"])
-        elif msg.get("cmd") == "devStatus":
+        if not isinstance(d, dict):
+            return
+        if cmd == "scan" and d.get("sku") == SKU:
+            found.append(d)
+        elif cmd == "devStatus":
             alive.add(addr[0])
 
     transport, _ = await hass.loop.create_datagram_endpoint(lambda: _Proto(rx), sock=make_socket())
@@ -168,6 +171,8 @@ class H6095Hub:
             msg = json.loads(data)["msg"]
             cmd, d = msg["cmd"], msg["data"]
         except (ValueError, KeyError, TypeError):
+            return
+        if not isinstance(d, dict):
             return
         if cmd == "scan":
             if d.get("device") == self.device_id and d.get("ip") and d["ip"] != self.host:
