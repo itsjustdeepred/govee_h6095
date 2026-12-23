@@ -6,11 +6,11 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import ConfigEntryNotReady, ServiceValidationError
 import homeassistant.helpers.config_validation as cv
 
 from . import protocol as p
-from .const import DOMAIN, REPEATS
+from .const import DOMAIN, PORT_LISTEN, REPEATS
 from .hub import H6095Hub
 
 PLATFORMS = [Platform.LIGHT, Platform.NUMBER, Platform.SELECT, Platform.SWITCH, Platform.TIME]
@@ -37,7 +37,10 @@ def _hubs(hass: HomeAssistant) -> list[H6095Hub]:
 
 async def async_setup_entry(hass: HomeAssistant, entry: H6095ConfigEntry) -> bool:
     hub = H6095Hub(hass, entry)
-    await hub.async_start()
+    try:
+        await hub.async_start()
+    except OSError as err:
+        raise ConfigEntryNotReady(f"Cannot listen on UDP port {PORT_LISTEN}: {err}") from err
     entry.runtime_data = hub
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
