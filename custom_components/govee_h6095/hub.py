@@ -131,6 +131,7 @@ class H6095Hub:
             self._unsub()
         if self._transport:
             self._transport.close()
+            self._transport = None  # a query may still be scheduled
         await self._store.async_save(self.state)
 
     @staticmethod
